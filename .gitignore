@@ -1,0 +1,17 @@
+# Carpeta de compilación y distribución
+build/
+dist/
+
+# NetBeans archivos privados
+nbproject/private/
+
+# Archivos compilados
+*.class
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# NetBeans archivos generados
+nbproject/build-impl.xml
+nbproject/genfiles.properties
