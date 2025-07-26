@@ -53,7 +53,6 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         jMICerrarSesion = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(960, 700));
 
         jPDatos.setBackground(new java.awt.Color(255,255,255,153));
 

@@ -4,7 +4,13 @@
  */
 package controlador;
 
+import dao.impl.PrestamoDAOImpl;
 import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.List;
+import javax.swing.JOptionPane;
+import modelo.Prestamo;
 import util.fondo.PanelConFondo;
 import vista.prestamo.VistaListaPrestamos;
 
@@ -14,12 +20,23 @@ import vista.prestamo.VistaListaPrestamos;
  */
 public class ControladorVistaListaPrestamos {
     private VistaListaPrestamos vista = null;
+    PrestamoDAOImpl prestamoDAO = null;
 
     public ControladorVistaListaPrestamos(VistaListaPrestamos vista) {
         this.vista = vista;
+        prestamoDAO = new PrestamoDAOImpl();
         cargarFondo();
         cargarPrestamos();
         cargarEventos();
+    }
+    
+    private void cargarEventos() {
+        vista.getBtnBuscar().addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            buscarPrestamo();
+        }
+    });
     }
     
     private void cargarFondo() {
@@ -30,10 +47,85 @@ public class ControladorVistaListaPrestamos {
     }
     
     private void cargarPrestamos() {
-        // #Pendiente
+        vista.getModeloTabla().setRowCount(0);
+        
+        List<Prestamo> lista = prestamoDAO.listar();
+        
+        for(Prestamo p: lista) {
+            Object [] fila = {
+                p.getCvePreMat(),
+                p.getNumTraDoc(),
+                p.getNumConAlu(),
+                p.getCveAlu(),
+                p.getGruAlu(),
+                p.getMat(),
+                p.getObs(),
+                p.getFecSal(),
+                p.getFecEnt()
+            };
+            vista.getModeloTabla().addRow(fila);
+        }
     }
     
-    private void cargarEventos() {
-        // #Pendiente
+    private void buscarPrestamo() {
+        if(vista.getTxtNo().getText().isEmpty()) {
+            JOptionPane.showMessageDialog(vista, "Ingrese un No");
+            return;
+        }
+        
+        if(vista.getjRBNoControl().isSelected()) {
+            vista.getModeloTabla().setRowCount(0);
+            
+            String id = vista.getTxtNo().getText();
+            
+            Prestamo e = prestamoDAO.buscarPorNoCon(id);
+            
+            if(e == null) {
+                JOptionPane.showMessageDialog(vista, "No se encontro el prestamo");
+                return;
+            }
+            
+            Object [] fila = {
+                e.getCvePreMat(),
+                e.getNumTraDoc(),
+                e.getNumConAlu(),
+                e.getCveAlu(),
+                e.getGruAlu(),
+                e.getMat(),
+                e.getObs(),
+                e.getFecSal(),
+                e.getFecEnt()
+            };
+                        
+            vista.getModeloTabla().addRow(fila);
+            
+        } else if(vista.getjRBNoTrabajador().isSelected()) {
+            vista.getModeloTabla().setRowCount(0);
+            
+            String id = vista.getTxtNo().getText();
+            
+            Prestamo e = prestamoDAO.buscarPorNoTra(id); 
+            
+            if(e == null) {
+                JOptionPane.showMessageDialog(vista, "No se encontro el prestamo");
+                return;
+            }
+            
+            Object [] fila = {
+                e.getCvePreMat(),
+                e.getNumTraDoc(),
+                e.getNumConAlu(),
+                e.getCveAlu(),
+                e.getGruAlu(),
+                e.getMat(),
+                e.getObs(),
+                e.getFecSal(),
+                e.getFecEnt()
+            };
+            
+            vista.getModeloTabla().addRow(fila);
+        } else {
+            JOptionPane.showMessageDialog(vista, "Seleccione un tipo de No");
+        }
     }
 }

@@ -5,25 +5,47 @@
 package vista.prestamo;
 
 import controlador.ControladorVistaListaPrestamos;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
  * @author Mr.Robot
  */
 public class VistaListaPrestamos extends javax.swing.JFrame {
-    
+    private DefaultTableModel modeloTabla = null;
     private ControladorVistaListaPrestamos controlador = null;
+    private ButtonGroup numero = null;
 
     /**
      * Creates new form VistaListaPrestamos
      */
     public VistaListaPrestamos() {
         initComponents();
+        
+        modeloTabla = new DefaultTableModel();
+        tblPrestamos.setModel(modeloTabla);
+        
+        modeloTabla.addColumn("cvePreMat");
+        modeloTabla.addColumn("numTraDoc");
+        modeloTabla.addColumn("numConAlu");
+        modeloTabla.addColumn("cveAdm");
+        modeloTabla.addColumn("gruAlu");
+        modeloTabla.addColumn("mat");
+        modeloTabla.addColumn("obs");
+        modeloTabla.addColumn("fecSal");
+        modeloTabla.addColumn("fecEnt");
+        
+        numero = new ButtonGroup();
+        numero.add(jRBNoControl);
+        numero.add(jRBNoTrabajador);
+        
         controlador = new ControladorVistaListaPrestamos(this);
     }
 
@@ -42,8 +64,10 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPrestamos = new javax.swing.JTable();
         lblNoControl = new javax.swing.JLabel();
-        txtNoControl = new javax.swing.JTextField();
+        txtNo = new javax.swing.JTextField();
         btnBuscar = new javax.swing.JButton();
+        jRBNoControl = new javax.swing.JRadioButton();
+        jRBNoTrabajador = new javax.swing.JRadioButton();
         jMBar = new javax.swing.JMenuBar();
         jMOpciones = new javax.swing.JMenu();
         jMICerrarSesion = new javax.swing.JMenuItem();
@@ -78,34 +102,44 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
             jPTablaPrestamosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPTablaPrestamosLayout.createSequentialGroup()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(186, Short.MAX_VALUE))
+                .addContainerGap(149, Short.MAX_VALUE))
         );
 
         lblNoControl.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
-        lblNoControl.setText("No.Control:");
+        lblNoControl.setText("Buscar:");
 
-        txtNoControl.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        txtNo.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
 
         btnBuscar.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         btnBuscar.setText("Buscar");
+
+        jRBNoControl.setText("No.Control");
+
+        jRBNoTrabajador.setText("No.Trabajador");
 
         javax.swing.GroupLayout jPDatosLayout = new javax.swing.GroupLayout(jPDatos);
         jPDatos.setLayout(jPDatosLayout);
         jPDatosLayout.setHorizontalGroup(
             jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPDatosLayout.createSequentialGroup()
+            .addGroup(jPDatosLayout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addComponent(lblNoControl)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtNoControl, javax.swing.GroupLayout.PREFERRED_SIZE, 502, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(48, 48, 48)
-                        .addComponent(btnBuscar)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPDatosLayout.createSequentialGroup()
                         .addComponent(jPTablaPrestamos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(14, 14, 14))))
+                        .addGap(14, 14, 14))
+                    .addGroup(jPDatosLayout.createSequentialGroup()
+                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPDatosLayout.createSequentialGroup()
+                                .addComponent(lblNoControl)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtNo, javax.swing.GroupLayout.PREFERRED_SIZE, 514, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(48, 48, 48)
+                                .addComponent(btnBuscar))
+                            .addGroup(jPDatosLayout.createSequentialGroup()
+                                .addComponent(jRBNoControl)
+                                .addGap(18, 18, 18)
+                                .addComponent(jRBNoTrabajador)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPDatosLayout.setVerticalGroup(
             jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -113,11 +147,15 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
                 .addGap(36, 36, 36)
                 .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNoControl)
-                    .addComponent(txtNoControl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBuscar))
                 .addGap(18, 18, 18)
-                .addComponent(jPTablaPrestamos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(119, 119, 119))
+                .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jRBNoControl)
+                    .addComponent(jRBNoTrabajador))
+                .addGap(16, 16, 16)
+                .addComponent(jPTablaPrestamos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(119, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPFondoLayout = new javax.swing.GroupLayout(jPFondo);
@@ -173,14 +211,26 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
         return tblPrestamos;
     }
 
-    public JTextField getTxtNoControl() {
-        return txtNoControl;
+    public JTextField getTxtNo() {
+        return txtNo;
     }
 
     public JMenuItem getjMICerrarSesion() {
         return jMICerrarSesion;
     }
-        
+
+    public DefaultTableModel getModeloTabla() {
+        return modeloTabla;
+    }
+
+    public JRadioButton getjRBNoControl() {
+        return jRBNoControl;
+    }
+
+    public JRadioButton getjRBNoTrabajador() {
+        return jRBNoTrabajador;
+    }
+            
     /**
      * @param args the command line arguments
      */
@@ -224,9 +274,11 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
     private javax.swing.JPanel jPDatos;
     private javax.swing.JPanel jPFondo;
     private javax.swing.JPanel jPTablaPrestamos;
+    private javax.swing.JRadioButton jRBNoControl;
+    private javax.swing.JRadioButton jRBNoTrabajador;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblNoControl;
     private javax.swing.JTable tblPrestamos;
-    private javax.swing.JTextField txtNoControl;
+    private javax.swing.JTextField txtNo;
     // End of variables declaration//GEN-END:variables
 }

@@ -23,7 +23,7 @@ public class VistaLogin extends javax.swing.JFrame {
      */
     public VistaLogin() {
         initComponents();
-        controlador = new ControladorVistaLogin(this);
+//        controlador = new ControladorVistaLogin(this);
     }
 
     /**
