@@ -14,7 +14,7 @@ public class Prestamo {
     private int cvePreMat;
     private String numTraDoc;
     private String numConAlu;
-    private byte cveAlu;
+    private byte cveAdm;
     private String gruAlu;
     private String mat;
     private String obs;
@@ -24,11 +24,11 @@ public class Prestamo {
     public Prestamo() {
     }
 
-    public Prestamo(int cvePreMat, String numTraDoc, String numConAlu, byte cveAlu, String gruAlu, String mat, String obs, LocalDate fecSal, LocalDate fecEnt) {
+    public Prestamo(int cvePreMat, String numTraDoc, String numConAlu, byte cveAdm, String gruAlu, String mat, String obs, LocalDate fecSal, LocalDate fecEnt) {
         this.cvePreMat = cvePreMat;
         this.numTraDoc = numTraDoc;
         this.numConAlu = numConAlu;
-        this.cveAlu = cveAlu;
+        this.cveAdm = cveAdm;
         this.gruAlu = gruAlu;
         this.mat = mat;
         this.obs = obs;
@@ -50,8 +50,8 @@ public class Prestamo {
         this.numConAlu = numConAlu;
     }
 
-    public void setCveAlu(byte cveAlu) {
-        this.cveAlu = cveAlu;
+    public void setCveAdm(byte cveAdm) {
+        this.cveAdm = cveAdm;
     }
 
     public void setGruAlu(String gruAlu) {
@@ -88,8 +88,8 @@ public class Prestamo {
         return numConAlu;
     }
 
-    public byte getCveAlu() {
-        return cveAlu;
+    public byte getCveAdm() {
+        return cveAdm;
     }
 
     public String getGruAlu() {

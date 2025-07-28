@@ -49,12 +49,15 @@ public class VistaLogin extends javax.swing.JFrame {
         setResizable(false);
 
         jPDatos.setBackground(new java.awt.Color(247, 242, 250));
+        jPDatos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jPImagenPerfil.setPreferredSize(new java.awt.Dimension(110, 110));
 
         javax.swing.GroupLayout jPImagenPerfilLayout = new javax.swing.GroupLayout(jPImagenPerfil);
         jPImagenPerfil.setLayout(jPImagenPerfilLayout);
         jPImagenPerfilLayout.setHorizontalGroup(
             jPImagenPerfilLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 110, Short.MAX_VALUE)
+            .addGap(0, 101, Short.MAX_VALUE)
         );
         jPImagenPerfilLayout.setVerticalGroup(
             jPImagenPerfilLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -71,7 +74,9 @@ public class VistaLogin extends javax.swing.JFrame {
 
         jPassContraseña.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
 
+        btnIniciarSesion.setBackground(java.awt.Color.black);
         btnIniciarSesion.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        btnIniciarSesion.setForeground(new java.awt.Color(255, 255, 255));
         btnIniciarSesion.setText("Iniciar sesión");
 
         javax.swing.GroupLayout jPDatosLayout = new javax.swing.GroupLayout(jPDatos);
@@ -79,33 +84,37 @@ public class VistaLogin extends javax.swing.JFrame {
         jPDatosLayout.setHorizontalGroup(
             jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPDatosLayout.createSequentialGroup()
-                .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addGap(170, 170, 170)
-                        .addComponent(jPImagenPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblCorreo))
-                    .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblContraseña))
-                    .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addGap(141, 141, 141)
-                        .addComponent(btnIniciarSesion))
+                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPDatosLayout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(lblCorreo))
+                            .addGroup(jPDatosLayout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(lblContraseña)))
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPDatosLayout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(txtCorreo, javax.swing.GroupLayout.DEFAULT_SIZE, 365, Short.MAX_VALUE))
-                    .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPassContraseña)))
-                .addContainerGap(79, Short.MAX_VALUE))
+                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtCorreo)
+                            .addComponent(jPassContraseña))))
+                .addGap(79, 79, 79))
+            .addGroup(jPDatosLayout.createSequentialGroup()
+                .addGap(149, 149, 149)
+                .addComponent(btnIniciarSesion)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPDatosLayout.createSequentialGroup()
+                .addGap(174, 174, 174)
+                .addComponent(jPImagenPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(174, 174, 174))
         );
         jPDatosLayout.setVerticalGroup(
             jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPDatosLayout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addComponent(jPImagenPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(31, 31, 31)
+                .addGap(21, 21, 21)
+                .addComponent(jPImagenPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(43, 43, 43)
                 .addComponent(lblCorreo)
                 .addGap(18, 18, 18)
                 .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -113,9 +122,9 @@ public class VistaLogin extends javax.swing.JFrame {
                 .addComponent(lblContraseña)
                 .addGap(18, 18, 18)
                 .addComponent(jPassContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(74, 74, 74)
+                .addGap(73, 73, 73)
                 .addComponent(btnIniciarSesion)
-                .addContainerGap(67, Short.MAX_VALUE))
+                .addGap(68, 68, 68))
         );
 
         javax.swing.GroupLayout jPFondoLayout = new javax.swing.GroupLayout(jPFondo);
@@ -162,8 +171,10 @@ public class VistaLogin extends javax.swing.JFrame {
     public JTextField getTxtCorreo() {
         return txtCorreo;
     }
-    
-    
+
+    public JPanel getjPImagenPerfil() {
+        return jPImagenPerfil;
+    }
         
     /**
      * @param args the command line arguments

@@ -12,6 +12,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import modelo.Prestamo;
 import util.fondo.PanelConFondo;
+import vista.login.VistaLogin;
 import vista.prestamo.VistaListaPrestamos;
 
 /**
@@ -37,6 +38,20 @@ public class ControladorVistaListaPrestamos {
             buscarPrestamo();
         }
     });
+        
+        vista.getBtnVolver().addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            volver();
+        }
+    });
+        
+        vista.getjMICerrarSesion().addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            cerrarSesion();
+        }
+    });
     }
     
     private void cargarFondo() {
@@ -56,7 +71,7 @@ public class ControladorVistaListaPrestamos {
                 p.getCvePreMat(),
                 p.getNumTraDoc(),
                 p.getNumConAlu(),
-                p.getCveAlu(),
+                p.getCveAdm(),
                 p.getGruAlu(),
                 p.getMat(),
                 p.getObs(),
@@ -67,9 +82,21 @@ public class ControladorVistaListaPrestamos {
         }
     }
     
+    private void volver() {
+        vista.dispose();
+    }
+    
+    private void cerrarSesion() {
+        vista.dispose();
+        VistaLogin vista = new VistaLogin();
+        new ControladorVistaLogin(vista);
+        vista.setVisible(true);
+    }
+    
     private void buscarPrestamo() {
         if(vista.getTxtNo().getText().isEmpty()) {
-            JOptionPane.showMessageDialog(vista, "Ingrese un No");
+            JOptionPane.showMessageDialog(vista, "Ingrese el número");
+            cargarPrestamos();
             return;
         }
         
@@ -89,7 +116,7 @@ public class ControladorVistaListaPrestamos {
                 e.getCvePreMat(),
                 e.getNumTraDoc(),
                 e.getNumConAlu(),
-                e.getCveAlu(),
+                e.getCveAdm(),
                 e.getGruAlu(),
                 e.getMat(),
                 e.getObs(),
@@ -115,7 +142,7 @@ public class ControladorVistaListaPrestamos {
                 e.getCvePreMat(),
                 e.getNumTraDoc(),
                 e.getNumConAlu(),
-                e.getCveAlu(),
+                e.getCveAdm(),
                 e.getGruAlu(),
                 e.getMat(),
                 e.getObs(),
@@ -125,7 +152,7 @@ public class ControladorVistaListaPrestamos {
             
             vista.getModeloTabla().addRow(fila);
         } else {
-            JOptionPane.showMessageDialog(vista, "Seleccione un tipo de No");
+            JOptionPane.showMessageDialog(vista, "Seleccione un tipo de número");
         }
     }
 }

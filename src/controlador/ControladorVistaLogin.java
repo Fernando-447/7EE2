@@ -12,6 +12,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import modelo.Administrador;
 import util.fondo.PanelConFondo;
+import util.fondo.PanelConFondoEscalable;
 import vista.login.VistaLogin;
 
 /**
@@ -25,14 +26,22 @@ public class ControladorVistaLogin {
     public ControladorVistaLogin(VistaLogin vista) {
         this.vista = vista;
         administradorDAO = new AdministradorDAOImpl();
-        cargarFondo();
+        cargarFondoYIcon();
         cargarEventos();
     }
-    private void cargarFondo() {
+    private void cargarFondoYIcon() {
+        
+        // Fondo
         vista.getjPFondo().setLayout(new BorderLayout());
         vista.getjPFondo().add(new PanelConFondo("/util/imagenes/fondoLogin.jpg"), BorderLayout.CENTER);
         vista.getjPFondo().revalidate();
         vista.getjPFondo().repaint();
+        
+        // Icon
+        vista.getjPImagenPerfil().setLayout(new BorderLayout());
+        vista.getjPImagenPerfil().add(new PanelConFondoEscalable("/util/imagenes/iconPerfil.jpg"), BorderLayout.CENTER);
+        vista.getjPImagenPerfil().revalidate();
+        vista.getjPImagenPerfil().repaint();
     }
     
     private void cargarEventos() {
@@ -57,10 +66,11 @@ public class ControladorVistaLogin {
         for(Administrador a: lista) {
             if(correo.equals(a.getCorreo()) && contraseña.equals(a.getContraseña())) {
                 JOptionPane.showMessageDialog(vista, "Acceso permitido");
-                // Insertar vista principal
-                return;
+                vista.dispose();
+                return; // Insertar vista principal
             }
         }
-        JOptionPane.showMessageDialog(vista, "Acceso denegado");
+        JOptionPane.showMessageDialog(vista, "Acceso denegado\nCorreo o contraseña incorrecta");
+        vista.getjPassContraseña().setText("");
     }
 }

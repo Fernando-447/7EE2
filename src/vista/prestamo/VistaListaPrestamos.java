@@ -20,8 +20,9 @@ import javax.swing.table.DefaultTableModel;
  */
 public class VistaListaPrestamos extends javax.swing.JFrame {
     private DefaultTableModel modeloTabla = null;
-    private ControladorVistaListaPrestamos controlador = null;
     private ButtonGroup numero = null;
+    private ControladorVistaListaPrestamos controlador = null;
+    
 
     /**
      * Creates new form VistaListaPrestamos
@@ -68,12 +69,14 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
         btnBuscar = new javax.swing.JButton();
         jRBNoControl = new javax.swing.JRadioButton();
         jRBNoTrabajador = new javax.swing.JRadioButton();
+        btnVolver = new javax.swing.JButton();
         jMBar = new javax.swing.JMenuBar();
         jMOpciones = new javax.swing.JMenu();
         jMICerrarSesion = new javax.swing.JMenuItem();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Prestamos");
+        setResizable(false);
 
         jPDatos.setBackground(new java.awt.Color(255,255,255,153));
 
@@ -110,12 +113,17 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
 
         txtNo.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
 
+        btnBuscar.setBackground(new java.awt.Color(40, 167, 69));
         btnBuscar.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         btnBuscar.setText("Buscar");
 
         jRBNoControl.setText("No.Control");
 
         jRBNoTrabajador.setText("No.Trabajador");
+
+        btnVolver.setBackground(java.awt.Color.gray);
+        btnVolver.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        btnVolver.setText("Volver");
 
         javax.swing.GroupLayout jPDatosLayout = new javax.swing.GroupLayout(jPDatos);
         jPDatos.setLayout(jPDatosLayout);
@@ -124,21 +132,23 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
             .addGroup(jPDatosLayout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addComponent(jPTablaPrestamos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(14, 14, 14))
-                    .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPDatosLayout.createSequentialGroup()
+                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(jPDatosLayout.createSequentialGroup()
                                 .addComponent(lblNoControl)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txtNo, javax.swing.GroupLayout.PREFERRED_SIZE, 514, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(48, 48, 48)
-                                .addComponent(btnBuscar))
-                            .addGroup(jPDatosLayout.createSequentialGroup()
-                                .addComponent(jRBNoControl)
                                 .addGap(18, 18, 18)
-                                .addComponent(jRBNoTrabajador)))
+                                .addComponent(btnBuscar)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnVolver)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(jPTablaPrestamos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(14, 14, 14))
+                    .addGroup(jPDatosLayout.createSequentialGroup()
+                        .addComponent(jRBNoControl)
+                        .addGap(18, 18, 18)
+                        .addComponent(jRBNoTrabajador)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPDatosLayout.setVerticalGroup(
@@ -148,7 +158,8 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
                 .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNoControl)
                     .addComponent(txtNo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnBuscar))
+                    .addComponent(btnBuscar)
+                    .addComponent(btnVolver))
                 .addGap(18, 18, 18)
                 .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jRBNoControl)
@@ -177,7 +188,7 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
 
         jMOpciones.setText("Opciones");
 
-        jMICerrarSesion.setText("Cerrar Sesión");
+        jMICerrarSesion.setText("Cerrar sesión");
         jMOpciones.add(jMICerrarSesion);
 
         jMBar.add(jMOpciones);
@@ -230,7 +241,11 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
     public JRadioButton getjRBNoTrabajador() {
         return jRBNoTrabajador;
     }
-            
+
+    public JButton getBtnVolver() {
+        return btnVolver;
+    }
+                
     /**
      * @param args the command line arguments
      */
@@ -268,6 +283,7 @@ public class VistaListaPrestamos extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JMenuBar jMBar;
     private javax.swing.JMenuItem jMICerrarSesion;
     private javax.swing.JMenu jMOpciones;

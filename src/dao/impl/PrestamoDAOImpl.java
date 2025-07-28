@@ -47,7 +47,7 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
     }
     
     @Override
-    public Prestamo buscarPorNoCon(String id) {
+    public Prestamo buscarPorNoTra(String id) {
         String sql = "SELECT * FROM PrestamoMaterial WHERE numTraDoc = ?";
         Connection con = null;
         PreparedStatement ps = null;
@@ -65,7 +65,7 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             }
             
         } catch (SQLException e) {
-            System.out.println("Error al buscar por cveMatPre: " + e.getMessage());
+            System.out.println("Error al buscar por numTraDoc: " + e.getMessage());
             
         } finally {
             cerrar(rs);
@@ -76,7 +76,7 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
     }
 
     @Override
-    public Prestamo buscarPorNoTra(String id) {
+    public Prestamo buscarPorNoCon(String id) {
         String sql = "SELECT * FROM PrestamoMaterial WHERE numConAlu = ?";
         Connection con = null;
         PreparedStatement ps = null;
@@ -112,13 +112,15 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             p.setCvePreMat(rs.getInt("cvePreMat"));
             p.setNumTraDoc(rs.getString("numTraDoc"));
             p.setNumConAlu(rs.getString("numConAlu"));
-            p.setCveAlu(rs.getByte("cveAlu"));
+            p.setCveAdm(rs.getByte("cveAdm"));
             p.setGruAlu(rs.getString("gruAlu"));
             p.setMat(rs.getString("mat"));
             p.setObs(rs.getString("obs"));
             p.setFecSal(rs.getDate("fecSal").toLocalDate());
-            p.setFecEnt(rs.getDate("fecEnt").toLocalDate());
-            
+            if(rs.getDate("fecEnt") != null) {
+                 p.setFecEnt(rs.getDate("fecEnt").toLocalDate());
+            }
+                       
         } catch (SQLException e) {
             System.out.println("Error al mapear el prestamo: " + e.getMessage());
         }
