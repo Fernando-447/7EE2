@@ -15,15 +15,12 @@ import javax.swing.JTextField;
  * @author Mr.Robot
  */
 public class VistaLogin extends javax.swing.JFrame {
-    
-    private ControladorVistaLogin controlador = null;
 
     /**
      * Creates new form PantallaLogin
      */
     public VistaLogin() {
         initComponents();
-//        controlador = new ControladorVistaLogin(this);
     }
 
     /**

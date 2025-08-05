@@ -14,7 +14,6 @@ import modelo.Administrador;
 import util.fondo.PanelConFondo;
 import util.fondo.PanelConFondoEscalable;
 import vista.login.VistaLogin;
-
 /**
  *
  * @author Mr.Robot
@@ -57,19 +56,22 @@ public class ControladorVistaLogin {
         String correo = vista.getTxtCorreo().getText();
         String contraseña = new String(vista.getjPassContraseña().getPassword());
 
-        if(correo.isEmpty() || contraseña.isEmpty()) {
+        if (correo.isEmpty() || contraseña.isEmpty()) {
             JOptionPane.showMessageDialog(vista, "Ingrese todos los datos solicitados", "Aviso", JOptionPane.WARNING_MESSAGE);
-                return;
+            return;
         }
+
         List<Administrador> lista = administradorDAO.listar();
 
-        for(Administrador a: lista) {
-            if(correo.equals(a.getCorreo()) && contraseña.equals(a.getContraseña())) {
+        for (Administrador a : lista) {
+            if (correo.equals(a.getCorreo()) && contraseña.equals(a.getContraseña())) {
                 JOptionPane.showMessageDialog(vista, "Acceso permitido");
                 vista.dispose();
-                return; // Insertar vista principal
+                return;
             }
         }
+
+        // Si se recorrió toda la lista sin encontrar coincidencia
         JOptionPane.showMessageDialog(vista, "Acceso denegado\nCorreo o contraseña incorrecta");
         vista.getjPassContraseña().setText("");
     }
