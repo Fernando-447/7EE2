@@ -9,7 +9,6 @@ import dao.impl.MaterialNoConsumibleDAOImpl;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.MaterialConsumible;
@@ -205,28 +204,28 @@ public class ControladorVistaListaMaterial {
     
     private DefaultTableModel crearModeloTablaConsumible() {
         DefaultTableModel modelo = new DefaultTableModel();
-        modelo.addColumn("cveMatCon");
-        modelo.addColumn("idLoc");
-        modelo.addColumn("desMatCon");
-        modelo.addColumn("estMatCon");
-        modelo.addColumn("disposicion");
-        modelo.addColumn("tipMat");
+        modelo.addColumn("ID");
+        modelo.addColumn("ID Local");
+        modelo.addColumn("Descripción");
+        modelo.addColumn("Estado");
+        modelo.addColumn("Disposición");
+        modelo.addColumn("Tipo");
         return modelo;
     }
 
     private DefaultTableModel crearModeloTablaNoConsumible() {
         DefaultTableModel modelo = new DefaultTableModel();
-        modelo.addColumn("idUTNG");
-        modelo.addColumn("idEst");
-        modelo.addColumn("desMatNoCon");
-        modelo.addColumn("numAct");
-        modelo.addColumn("numSet");
-        modelo.addColumn("marca");
-        modelo.addColumn("modelo");
-        modelo.addColumn("costo");
-        modelo.addColumn("estMatNoCon");
-        modelo.addColumn("disposicion");
-        modelo.addColumn("tipMat");
+        modelo.addColumn("ID UTNG");
+        modelo.addColumn("ID Estatal");
+        modelo.addColumn("Descripción");
+        modelo.addColumn("No. activo");
+        modelo.addColumn("No. serie");
+        modelo.addColumn("Marca");
+        modelo.addColumn("Modelo");
+        modelo.addColumn("Costo");
+        modelo.addColumn("Estado");
+        modelo.addColumn("Disposición");
+        modelo.addColumn("Tipo");
         return modelo;
     }
 

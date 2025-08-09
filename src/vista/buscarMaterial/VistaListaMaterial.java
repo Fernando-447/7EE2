@@ -12,7 +12,9 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
+import util.fondo.TransparentPanel;
 
 /**
  *
@@ -20,8 +22,6 @@ import javax.swing.table.DefaultTableModel;
  */
 public class VistaListaMaterial extends javax.swing.JFrame {
     DefaultTableModel modeloTabla = null;
-    ButtonGroup tipMat = null;
-    ButtonGroup tipId = null;
     private ControladorVistaListaMaterial controlador = null;
     
     /**
@@ -32,30 +32,19 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         
         modeloTabla = new DefaultTableModel();
                 
-        modeloTabla.addColumn("idUTNG");
-        modeloTabla.addColumn("idEst");
-        modeloTabla.addColumn("desMatNoCon");
-        modeloTabla.addColumn("numAct");
-        modeloTabla.addColumn("numSet");
-        modeloTabla.addColumn("marca");
-        modeloTabla.addColumn("modelo");
-        modeloTabla.addColumn("costo");
-        modeloTabla.addColumn("estMatNoCon");
-        modeloTabla.addColumn("disposicion");
-        modeloTabla.addColumn("tipMat");
+        modeloTabla.addColumn("ID UTNG");
+        modeloTabla.addColumn("ID Estatal");
+        modeloTabla.addColumn("Descripción");
+        modeloTabla.addColumn("No. activo");
+        modeloTabla.addColumn("No. serie");
+        modeloTabla.addColumn("Marca");
+        modeloTabla.addColumn("Modelo");
+        modeloTabla.addColumn("Costo");
+        modeloTabla.addColumn("Estado");
+        modeloTabla.addColumn("Disposición");
+        modeloTabla.addColumn("Tipo");
         
         tblMaterial.setModel(modeloTabla);
-        
-        tipMat = new ButtonGroup();
-        tipMat.add(jRBConsumible);
-        tipMat.add(jRBNoConsumible);
-
-        tipId = new ButtonGroup();
-        tipId.add(jRBCveMatCon);
-        tipId.add(jRBLocal);
-        tipId.add(jRBUTNG);
-        tipId.add(jRBEstatal);
-        
         controlador = new ControladorVistaListaMaterial(this);
     }
 
@@ -68,8 +57,10 @@ public class VistaListaMaterial extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        tipid = new javax.swing.ButtonGroup();
+        tipMat = new javax.swing.ButtonGroup();
         jPFondo = new javax.swing.JPanel();
-        jPDatos = new javax.swing.JPanel();
+        jPDatos = new TransparentPanel();
         jPTablaMaterial = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblMaterial = new javax.swing.JTable();
@@ -91,8 +82,6 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         setTitle("Material");
         setResizable(false);
 
-        jPDatos.setBackground(new java.awt.Color(255,255,255,153));
-
         jPTablaMaterial.setOpaque(false);
 
         tblMaterial.setModel(new javax.swing.table.DefaultTableModel(
@@ -112,7 +101,7 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         jPTablaMaterial.setLayout(jPTablaMaterialLayout);
         jPTablaMaterialLayout.setHorizontalGroup(
             jPTablaMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 899, Short.MAX_VALUE)
+            .addComponent(jScrollPane1)
         );
         jPTablaMaterialLayout.setVerticalGroup(
             jPTablaMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -130,56 +119,80 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         btnBuscar.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         btnBuscar.setText("Buscar");
 
+        tipMat.add(jRBConsumible);
+        jRBConsumible.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        jRBConsumible.setForeground(new java.awt.Color(0, 0, 0));
         jRBConsumible.setText("Consumible");
 
+        tipMat.add(jRBNoConsumible);
+        jRBNoConsumible.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        jRBNoConsumible.setForeground(new java.awt.Color(0, 0, 0));
         jRBNoConsumible.setText("No Consumible");
 
+        tipid.add(jRBLocal);
+        jRBLocal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        jRBLocal.setForeground(new java.awt.Color(0, 0, 0));
         jRBLocal.setText("ID Local");
 
+        tipid.add(jRBEstatal);
+        jRBEstatal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        jRBEstatal.setForeground(new java.awt.Color(0, 0, 0));
         jRBEstatal.setText("ID Estatal ");
 
+        tipid.add(jRBUTNG);
+        jRBUTNG.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        jRBUTNG.setForeground(new java.awt.Color(0, 0, 0));
         jRBUTNG.setText("ID UTNG");
 
         btnVolver.setBackground(java.awt.Color.gray);
         btnVolver.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         btnVolver.setText("Volver");
 
-        jRBCveMatCon.setText("cveMatCon");
+        tipid.add(jRBCveMatCon);
+        jRBCveMatCon.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        jRBCveMatCon.setForeground(new java.awt.Color(0, 0, 0));
+        jRBCveMatCon.setText("ID");
+        jRBCveMatCon.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jRBCveMatConActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPDatosLayout = new javax.swing.GroupLayout(jPDatos);
         jPDatos.setLayout(jPDatosLayout);
         jPDatosLayout.setHorizontalGroup(
             jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPDatosLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPDatosLayout.createSequentialGroup()
-                        .addComponent(lblNoControl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtNoControl))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPDatosLayout.createSequentialGroup()
-                        .addComponent(jRBConsumible)
-                        .addGap(18, 18, 18)
-                        .addComponent(jRBNoConsumible)
-                        .addGap(248, 248, 248)
-                        .addComponent(jRBCveMatCon)
-                        .addGap(18, 18, 18)
-                        .addComponent(jRBLocal)))
-                .addGap(18, 18, 18)
                 .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addComponent(jRBUTNG)
+                        .addGap(14, 14, 14)
+                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPDatosLayout.createSequentialGroup()
+                                .addComponent(lblNoControl)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtNoControl))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPDatosLayout.createSequentialGroup()
+                                .addComponent(jRBConsumible)
+                                .addGap(18, 18, 18)
+                                .addComponent(jRBNoConsumible)
+                                .addGap(248, 248, 248)
+                                .addComponent(jRBCveMatCon)
+                                .addGap(18, 18, 18)
+                                .addComponent(jRBLocal)))
                         .addGap(18, 18, 18)
-                        .addComponent(jRBEstatal))
+                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPDatosLayout.createSequentialGroup()
+                                .addComponent(jRBUTNG)
+                                .addGap(18, 18, 18)
+                                .addComponent(jRBEstatal))
+                            .addGroup(jPDatosLayout.createSequentialGroup()
+                                .addComponent(btnBuscar)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnVolver))))
                     .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addComponent(btnBuscar)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnVolver)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPDatosLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPTablaMaterial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(16, 16, 16)
+                        .addComponent(jPTablaMaterial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGap(16, 16, 16))
         );
         jPDatosLayout.setVerticalGroup(
             jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -198,16 +211,16 @@ public class VistaListaMaterial extends javax.swing.JFrame {
                     .addComponent(jRBEstatal)
                     .addComponent(jRBUTNG)
                     .addComponent(jRBCveMatCon))
-                .addGap(18, 18, Short.MAX_VALUE)
+                .addGap(16, 16, 16)
                 .addComponent(jPTablaMaterial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(125, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPFondoLayout = new javax.swing.GroupLayout(jPFondo);
         jPFondo.setLayout(jPFondoLayout);
         jPFondoLayout.setHorizontalGroup(
             jPFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPFondoLayout.createSequentialGroup()
+            .addGroup(jPFondoLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(jPDatos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(18, 18, 18))
@@ -246,6 +259,10 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jRBCveMatConActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRBCveMatConActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jRBCveMatConActionPerformed
+
     public JButton getBtnBuscar() {
         return btnBuscar;
     }
@@ -272,10 +289,6 @@ public class VistaListaMaterial extends javax.swing.JFrame {
 
     public ButtonGroup getTipMat() {
         return tipMat;
-    }
-
-    public ButtonGroup getTipId() {
-        return tipId;
     }
 
     public JRadioButton getjRBConsumible() {
@@ -336,7 +349,7 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new VistaListaMaterial().setVisible(true);
+                    new VistaListaMaterial().setVisible(true);
             }
         });
     }
@@ -359,6 +372,8 @@ public class VistaListaMaterial extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblNoControl;
     private javax.swing.JTable tblMaterial;
+    private javax.swing.ButtonGroup tipMat;
+    private javax.swing.ButtonGroup tipid;
     private javax.swing.JTextField txtNoControl;
     // End of variables declaration//GEN-END:variables
 }

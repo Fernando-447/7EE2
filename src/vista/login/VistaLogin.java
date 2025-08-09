@@ -4,7 +4,6 @@
  */
 package vista.login;
 
-import controlador.ControladorVistaLogin;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -81,21 +80,15 @@ public class VistaLogin extends javax.swing.JFrame {
         jPDatosLayout.setHorizontalGroup(
             jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPDatosLayout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPDatosLayout.createSequentialGroup()
                         .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPDatosLayout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(lblCorreo))
-                            .addGroup(jPDatosLayout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(lblContraseña)))
+                            .addComponent(lblCorreo)
+                            .addComponent(lblContraseña))
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPDatosLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtCorreo)
-                            .addComponent(jPassContraseña))))
+                    .addComponent(txtCorreo)
+                    .addComponent(jPassContraseña))
                 .addGap(79, 79, 79))
             .addGroup(jPDatosLayout.createSequentialGroup()
                 .addGap(149, 149, 149)
