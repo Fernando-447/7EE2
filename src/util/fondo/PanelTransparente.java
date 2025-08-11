@@ -13,11 +13,11 @@ import javax.swing.JPanel;
  *
  * @author Mr.Robot
  */
-public class TransparentPanel extends JPanel {
+public class PanelTransparente extends JPanel {
 
     private float alpha = 0.6f; // 0.0 = completamente transparente, 1.0 = opaco
 
-    public TransparentPanel() {
+    public PanelTransparente() {
         setOpaque(false); // Importante para permitir transparencia real
     }
 

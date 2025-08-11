@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package vista.buscarMaterial;
+package vista.material;
 
 import controlador.ControladorVistaListaMaterial;
 import javax.swing.ButtonGroup;
@@ -12,9 +12,7 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
-import util.fondo.TransparentPanel;
 
 /**
  *
@@ -57,10 +55,10 @@ public class VistaListaMaterial extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        tipid = new javax.swing.ButtonGroup();
+        tipId = new javax.swing.ButtonGroup();
         tipMat = new javax.swing.ButtonGroup();
         jPFondo = new javax.swing.JPanel();
-        jPDatos = new TransparentPanel();
+        jPDatos = new util.fondo.PanelTransparente();
         jPTablaMaterial = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblMaterial = new javax.swing.JTable();
@@ -129,17 +127,17 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         jRBNoConsumible.setForeground(new java.awt.Color(0, 0, 0));
         jRBNoConsumible.setText("No Consumible");
 
-        tipid.add(jRBLocal);
+        tipId.add(jRBLocal);
         jRBLocal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         jRBLocal.setForeground(new java.awt.Color(0, 0, 0));
         jRBLocal.setText("ID Local");
 
-        tipid.add(jRBEstatal);
+        tipId.add(jRBEstatal);
         jRBEstatal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         jRBEstatal.setForeground(new java.awt.Color(0, 0, 0));
         jRBEstatal.setText("ID Estatal ");
 
-        tipid.add(jRBUTNG);
+        tipId.add(jRBUTNG);
         jRBUTNG.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         jRBUTNG.setForeground(new java.awt.Color(0, 0, 0));
         jRBUTNG.setText("ID UTNG");
@@ -148,7 +146,7 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         btnVolver.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         btnVolver.setText("Volver");
 
-        tipid.add(jRBCveMatCon);
+        tipId.add(jRBCveMatCon);
         jRBCveMatCon.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         jRBCveMatCon.setForeground(new java.awt.Color(0, 0, 0));
         jRBCveMatCon.setText("ID");
@@ -372,8 +370,8 @@ public class VistaListaMaterial extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblNoControl;
     private javax.swing.JTable tblMaterial;
+    private javax.swing.ButtonGroup tipId;
     private javax.swing.ButtonGroup tipMat;
-    private javax.swing.ButtonGroup tipid;
     private javax.swing.JTextField txtNoControl;
     // End of variables declaration//GEN-END:variables
 }

@@ -47,6 +47,35 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
     }
     
     @Override
+    public Prestamo buscarPorNoVale(String id) {
+        String sql = "SELECT * FROM PrestamoMaterial WHERE cvePreMat = ?";
+        Connection con = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Prestamo p = null;
+
+        try {
+            con = Conexion.getConexion();
+            ps  = con.prepareStatement(sql);
+            ps.setString(1, id);
+            rs  = ps.executeQuery();
+
+            if (rs.next()) {
+                p = mapPrestamo(rs);
+            }
+            
+        } catch (SQLException e) {
+            System.out.println("Error al buscar por cvePreMat: " + e.getMessage());
+            
+        } finally {
+            cerrar(rs);
+            cerrar(ps);
+            cerrar(con);
+        }
+        return p;
+    }
+    
+    @Override
     public Prestamo buscarPorNoTra(String id) {
         String sql = "SELECT * FROM PrestamoMaterial WHERE numTraDoc = ?";
         Connection con = null;

@@ -2,7 +2,7 @@
 
 <Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <NonVisualComponents>
-    <Component class="javax.swing.ButtonGroup" name="tipid">
+    <Component class="javax.swing.ButtonGroup" name="tipId">
     </Component>
     <Component class="javax.swing.ButtonGroup" name="tipMat">
     </Component>
@@ -86,7 +86,7 @@
       <SubComponents>
         <Container class="javax.swing.JPanel" name="jPDatos">
           <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new TransparentPanel()"/>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new util.fondo.PanelTransparente()"/>
           </AuxValues>
 
           <Layout>
@@ -290,7 +290,7 @@
             <Component class="javax.swing.JRadioButton" name="jRBLocal">
               <Properties>
                 <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                  <ComponentRef name="tipid"/>
+                  <ComponentRef name="tipId"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="SansSerif" size="12" style="1"/>
@@ -304,7 +304,7 @@
             <Component class="javax.swing.JRadioButton" name="jRBEstatal">
               <Properties>
                 <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                  <ComponentRef name="tipid"/>
+                  <ComponentRef name="tipId"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="SansSerif" size="12" style="1"/>
@@ -318,7 +318,7 @@
             <Component class="javax.swing.JRadioButton" name="jRBUTNG">
               <Properties>
                 <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                  <ComponentRef name="tipid"/>
+                  <ComponentRef name="tipId"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="SansSerif" size="12" style="1"/>
@@ -343,7 +343,7 @@
             <Component class="javax.swing.JRadioButton" name="jRBCveMatCon">
               <Properties>
                 <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                  <ComponentRef name="tipid"/>
+                  <ComponentRef name="tipId"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="SansSerif" size="12" style="1"/>

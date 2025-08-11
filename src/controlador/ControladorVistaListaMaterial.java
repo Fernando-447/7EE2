@@ -14,7 +14,7 @@ import javax.swing.table.DefaultTableModel;
 import modelo.MaterialConsumible;
 import modelo.MaterialNoConsumible;
 import util.fondo.PanelConFondo;
-import vista.buscarMaterial.VistaListaMaterial;
+import vista.material.VistaListaMaterial;
 import vista.login.VistaLogin;
 
 /**
