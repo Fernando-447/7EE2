@@ -42,6 +42,7 @@ public class VistaLogin extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Iniciar Sesión");
+        setPreferredSize(new java.awt.Dimension(960, 490));
         setResizable(false);
 
         jPDatos.setBackground(new java.awt.Color(247, 242, 250));

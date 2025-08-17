@@ -5,7 +5,6 @@
 package dao.impl;
 
 import conexion.Conexion;
-import dao.interfaces.IAdministadorDAO;
 import java.util.ArrayList;
 import java.util.List;
 import modelo.Administrador;
@@ -13,12 +12,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import dao.interfaces.IAdministradorDAO;
 
 /**
  *
  * @author Mr.Robot
  */
-public class AdministradorDAOImpl implements IAdministadorDAO {
+public class AdministradorDAOImpl implements IAdministradorDAO {
     @Override
     public List<Administrador> listar () {
         List<Administrador> lista = new ArrayList<>();
@@ -45,6 +45,147 @@ public class AdministradorDAOImpl implements IAdministadorDAO {
         }
         
         return lista;
+    }
+    
+    @Override
+    public boolean guardar(Administrador a) {
+        String sql = "INSERT INTO administrador (nomAdm, apePat, apeMat, numTraAdm, correo, contraseña) "
+                   + "VALUES (?, ?, ?, ?, ?, ?)";
+        Connection con = null;
+        PreparedStatement ps = null;
+
+        try {
+            con = Conexion.getConexion();
+            ps  = con.prepareStatement(sql);
+            ps.setString(1, a.getNomAdm());
+            ps.setString(2, a.getApePat());
+            ps.setString(3, a.getApeMat());
+            ps.setShort(4, a.getNumTraAdm());
+            ps.setString(5, a.getCorreo());
+            ps.setString(6, a.getContraseña());
+            return ps.executeUpdate() == 1;
+            
+        } catch (SQLException e) {
+            System.out.println("Error guardar(): " + e.getMessage());
+            return false;
+            
+        } finally {
+            cerrar(ps);
+            cerrar(con);
+        }
+    }
+
+    @Override
+    public boolean editar(Administrador a) {
+        String sql = "UPDATE administrador SET nomAdm = ?, apePat = ?, apeMat = ?, numTraAdm = ?, "
+                   + "correo = ?, contraseña = ? WHERE cveAdm = ?";
+        Connection con = null;
+        PreparedStatement ps = null;
+
+        try {
+            con = Conexion.getConexion();
+            ps  = con.prepareStatement(sql);
+            ps.setString(1, a.getNomAdm());
+            ps.setString(2, a.getApePat());
+            ps.setString(3, a.getApeMat());
+            ps.setShort(4, a.getNumTraAdm());
+            ps.setString(5, a.getCorreo());
+            ps.setString(6, a.getContraseña());
+            ps.setByte(7, a.getCveAdm());
+            return ps.executeUpdate() == 1;
+            
+        } catch (SQLException e) {
+            System.out.println("Error editar(): " + e.getMessage());
+            return false;
+            
+        } finally {
+            cerrar(ps);
+            cerrar(con);
+        }
+    }
+
+    @Override
+    public boolean eliminar(int id) {
+        String sql = "DELETE FROM administrador WHERE cveAdm = ?";
+        Connection con = null;
+        PreparedStatement ps = null;
+
+        try {
+            con = Conexion.getConexion();
+            ps  = con.prepareStatement(sql);
+            ps.setInt(1, id);
+            return ps.executeUpdate() == 1;
+            
+        } catch (SQLException e) {
+            System.out.println("Error eliminar(): " + e.getMessage());
+            return false;
+            
+        } finally {
+            cerrar(ps);
+            cerrar(con);
+        }    
+    }
+    
+    @Override
+    public Administrador buscarPorId(String num) {
+    
+        String sql = "SELECT * FROM Administrador Where cveAdm = ?";
+        Connection con = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        
+        Administrador a = null;
+        
+        try {
+            con = Conexion.getConexion();
+            ps  = con.prepareStatement(sql);
+            ps.setString(1, num);
+            rs  = ps.executeQuery();
+
+            if (rs.next()) {
+                a = mapAdministrador(rs);
+            }
+            
+        } catch (SQLException e) {
+            System.out.println("Error al buscar por cveAdm: " + e.getMessage());
+            
+        } finally {
+            cerrar(rs);
+            cerrar(ps);
+            cerrar(con);
+        }
+        return a;        
+    }
+
+    @Override
+    public Administrador buscarPorNoTra(String num) {
+    
+        String sql = "SELECT * FROM Administrador Where numTraAdm = ?";
+        Connection con = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        
+        Administrador a = null;
+        
+        try {
+            con = Conexion.getConexion();
+            ps  = con.prepareStatement(sql);
+            ps.setString(1, num);
+            rs  = ps.executeQuery();
+
+            if (rs.next()) {
+                a = mapAdministrador(rs);
+            }
+            
+        } catch (SQLException e) {
+            System.out.println("Error al buscar por número de numTraAdm: " + e.getMessage());
+            
+        } finally {
+            cerrar(rs);
+            cerrar(ps);
+            cerrar(con);
+        }
+        return a;
     }
     
     private Administrador mapAdministrador(ResultSet rs) {

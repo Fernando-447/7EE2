@@ -11,6 +11,11 @@ import modelo.Administrador;
  *
  * @author Mr.Robot
  */
-public interface IAdministadorDAO {
+public interface IAdministradorDAO {
     List<Administrador> listar();
+    boolean guardar(Administrador administrador);
+    boolean editar(Administrador administrador);
+    boolean eliminar(int id);
+    Administrador buscarPorId(String num);
+    Administrador buscarPorNoTra(String num);
 }

@@ -33,32 +33,32 @@ public class ControladorVistaListaPrestamos {
     
     private void cargarEventos() {
         vista.getBtnBuscar().addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            buscarPrestamo();
-        }
-    });
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                buscarPrestamo();
+            }
+        });
         
         vista.getBtnCargar().addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            cargarPrestamos();
-        }
-    });
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                cargarPrestamos();
+            }
+        });
         
         vista.getBtnVolver().addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            volver();
-        }
-    });
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                volver();
+            }
+        });
         
         vista.getjMICerrarSesion().addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            cerrarSesion();
-        }
-    });
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                cerrarSesion();
+            }
+        });
     }
     
     private void cargarFondo() {

@@ -78,6 +78,7 @@ public class VistaListaMaterial extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Material");
+        setPreferredSize(new java.awt.Dimension(960, 700));
         setResizable(false);
 
         jPTablaMaterial.setOpaque(false);
@@ -99,7 +100,7 @@ public class VistaListaMaterial extends javax.swing.JFrame {
         jPTablaMaterial.setLayout(jPTablaMaterialLayout);
         jPTablaMaterialLayout.setHorizontalGroup(
             jPTablaMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 892, Short.MAX_VALUE)
         );
         jPTablaMaterialLayout.setVerticalGroup(
             jPTablaMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -211,7 +212,7 @@ public class VistaListaMaterial extends javax.swing.JFrame {
                     .addComponent(jRBCveMatCon))
                 .addGap(16, 16, 16)
                 .addComponent(jPTablaMaterial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(127, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPFondoLayout = new javax.swing.GroupLayout(jPFondo);
