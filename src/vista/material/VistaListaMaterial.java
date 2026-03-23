@@ -78,7 +78,6 @@ public class VistaListaMaterial extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Material");
-        setPreferredSize(new java.awt.Dimension(960, 700));
         setResizable(false);
 
         jPTablaMaterial.setOpaque(false);

@@ -112,77 +112,85 @@ public class ControladorVistaListaPrestamos {
             
             String id = vista.getTxtNo().getText().trim();
             
-            Prestamo e = prestamoDAO.buscarPorNoVale(id);
+            List<Prestamo> lista = prestamoDAO.buscarPorNoVale(id);
             
-            if(e == null) {
+            if(lista == null) {
                 JOptionPane.showMessageDialog(vista, "No se encontro el prestamo");
                 return;
             }
             
-            Object [] fila = {
-                e.getCvePreMat(),
-                e.getNumTraDoc(),
-                e.getNumConAlu(),
-                e.getCveAdm(),
-                e.getGruAlu(),
-                e.getMat(),
-                e.getObs(),
-                e.getFecSal(),
-                e.getFecEnt()
-            };
+            for(Prestamo p: lista) {
+                Object [] fila = {
+                    p.getCvePreMat(),
+                    p.getNumTraDoc(),
+                    p.getNumConAlu(),
+                    p.getCveAdm(),
+                    p.getGruAlu(),
+                    p.getMat(),
+                    p.getObs(),
+                    p.getFecSal(),
+                    p.getFecEnt()
+                };
+                
+                vista.getModeloTabla().addRow(fila);
+            }
                         
-            vista.getModeloTabla().addRow(fila);
         } else if(vista.getjRBNoControl().isSelected()) {
             vista.getModeloTabla().setRowCount(0);
             
             String id = vista.getTxtNo().getText();
             
-            Prestamo e = prestamoDAO.buscarPorNoCon(id);
+            List<Prestamo> lista = prestamoDAO.buscarPorNoCon(id);
             
-            if(e == null) {
+            if(lista == null) {
                 JOptionPane.showMessageDialog(vista, "No se encontro el prestamo");
                 return;
             }
             
-            Object [] fila = {
-                e.getCvePreMat(),
-                e.getNumTraDoc(),
-                e.getNumConAlu(),
-                e.getCveAdm(),
-                e.getGruAlu(),
-                e.getMat(),
-                e.getObs(),
-                e.getFecSal(),
-                e.getFecEnt()
-            };
-                        
-            vista.getModeloTabla().addRow(fila);
+            for(Prestamo p: lista) {
+                Object [] fila = {
+                    p.getCvePreMat(),
+                    p.getNumTraDoc(),
+                    p.getNumConAlu(),
+                    p.getCveAdm(),
+                    p.getGruAlu(),
+                    p.getMat(),
+                    p.getObs(),
+                    p.getFecSal(),
+                    p.getFecEnt()
+                };
+                
+                vista.getModeloTabla().addRow(fila);
+            }
             
         } else if(vista.getjRBNoTrabajador().isSelected()) {
             vista.getModeloTabla().setRowCount(0);
             
             String id = vista.getTxtNo().getText();
             
-            Prestamo e = prestamoDAO.buscarPorNoTra(id); 
+            List<Prestamo> lista = prestamoDAO.buscarPorNoTra(id); 
             
-            if(e == null) {
+            if(lista == null) {
                 JOptionPane.showMessageDialog(vista, "No se encontro el prestamo");
                 return;
             }
             
-            Object [] fila = {
-                e.getCvePreMat(),
-                e.getNumTraDoc(),
-                e.getNumConAlu(),
-                e.getCveAdm(),
-                e.getGruAlu(),
-                e.getMat(),
-                e.getObs(),
-                e.getFecSal(),
-                e.getFecEnt()
-            };
+            for(Prestamo p: lista) {
+                Object [] fila = {
+                    p.getCvePreMat(),
+                    p.getNumTraDoc(),
+                    p.getNumConAlu(),
+                    p.getCveAdm(),
+                    p.getGruAlu(),
+                    p.getMat(),
+                    p.getObs(),
+                    p.getFecSal(),
+                    p.getFecEnt()
+                };
+                
+                vista.getModeloTabla().addRow(fila);
+            }
             
-            vista.getModeloTabla().addRow(fila);
         } else {
             JOptionPane.showMessageDialog(vista, "Seleccione un tipo de número");
         }

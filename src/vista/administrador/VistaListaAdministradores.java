@@ -73,7 +73,6 @@ public class VistaListaAdministradores extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Administradores");
-        setPreferredSize(new java.awt.Dimension(960, 700));
         setResizable(false);
 
         jPTablaPrestamos.setOpaque(false);

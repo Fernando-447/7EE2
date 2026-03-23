@@ -13,7 +13,7 @@ import modelo.Prestamo;
  */
 public interface IPrestamoDAO {
     List<Prestamo> listar();
-    Prestamo buscarPorNoVale(String id);
-    Prestamo buscarPorNoCon(String id);
-    Prestamo buscarPorNoTra(String id);
+    List<Prestamo> buscarPorNoVale(String id);
+    List<Prestamo> buscarPorNoCon(String id);
+    List<Prestamo> buscarPorNoTra(String id);
 }

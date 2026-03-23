@@ -47,12 +47,12 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
     }
     
     @Override
-    public Prestamo buscarPorNoVale(String id) {
+    public List<Prestamo> buscarPorNoVale(String id) {
         String sql = "SELECT * FROM PrestamoMaterial WHERE cvePreMat = ?";
         Connection con = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
-        Prestamo p = null;
+        List<Prestamo> lista = new ArrayList<>();
 
         try {
             con = Conexion.getConexion();
@@ -60,8 +60,8 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             ps.setString(1, id);
             rs  = ps.executeQuery();
 
-            if (rs.next()) {
-                p = mapPrestamo(rs);
+            while (rs.next()) {
+                lista.add(mapPrestamo(rs));
             }
             
         } catch (SQLException e) {
@@ -72,16 +72,16 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             cerrar(ps);
             cerrar(con);
         }
-        return p;
+        return lista;
     }
     
     @Override
-    public Prestamo buscarPorNoTra(String id) {
+    public List<Prestamo> buscarPorNoTra(String id) {
         String sql = "SELECT * FROM PrestamoMaterial WHERE numTraDoc = ?";
         Connection con = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
-        Prestamo p = null;
+        List<Prestamo> lista = new ArrayList<>();
 
         try {
             con = Conexion.getConexion();
@@ -89,8 +89,8 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             ps.setString(1, id);
             rs  = ps.executeQuery();
 
-            if (rs.next()) {
-                p = mapPrestamo(rs);
+            while (rs.next()) {
+                lista.add(mapPrestamo(rs));
             }
             
         } catch (SQLException e) {
@@ -101,16 +101,16 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             cerrar(ps);
             cerrar(con);
         }
-        return p;
+        return lista;
     }
 
     @Override
-    public Prestamo buscarPorNoCon(String id) {
+    public List<Prestamo> buscarPorNoCon(String id) {
         String sql = "SELECT * FROM PrestamoMaterial WHERE numConAlu = ?";
         Connection con = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
-        Prestamo p = null;
+        List<Prestamo> lista = new ArrayList<>();
 
         try {
             con = Conexion.getConexion();
@@ -118,8 +118,8 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             ps.setString(1, id);
             rs  = ps.executeQuery();
 
-            if (rs.next()) {
-                p = mapPrestamo(rs);
+            while (rs.next()) {
+                lista.add(mapPrestamo(rs));
             }
             
         } catch (SQLException e) {
@@ -130,7 +130,7 @@ public class PrestamoDAOImpl implements IPrestamoDAO {
             cerrar(ps);
             cerrar(con);
         }
-        return p;
+        return lista;
     }
     
     private Prestamo mapPrestamo(ResultSet rs) {
