@@ -25,7 +25,6 @@ public class ControladorVistaListaMaterial {
     private VistaListaMaterial vista = null;
     private MaterialConsumibleDAOImpl materialConsumibleDAO = null;
     private MaterialNoConsumibleDAOImpl materialNoConsumibleDAO = null;
-    private DefaultTableModel modeloTabla = null;
 
     public ControladorVistaListaMaterial(VistaListaMaterial vista) {
         this.vista = vista;
